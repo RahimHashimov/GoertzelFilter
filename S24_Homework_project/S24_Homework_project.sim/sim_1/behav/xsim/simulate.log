@@ -1,0 +1,165 @@
+Time resolution is 1 ps
+Note: Enabling the filter
+Time: 200 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Opening file: sine_wave_150000Hz_0deg.txt
+Time: 200 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 2048
+Time: 210 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 2525
+Time: 220 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 2977
+Time: 230 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3377
+Time: 240 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3704
+Time: 250 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3939
+Time: 260 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 4070
+Time: 270 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 4089
+Time: 280 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3995
+Time: 290 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3793
+Time: 300 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3495
+Time: 310 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3117
+Time: 320 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 2680
+Time: 330 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 2208
+Time: 340 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 1727
+Time: 350 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 1264
+Time: 360 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 844
+Time: 370 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 491
+Time: 380 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 223
+Time: 390 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 57
+Time: 400 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 0
+Time: 410 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 57
+Time: 420 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 223
+Time: 430 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 491
+Time: 440 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 844
+Time: 450 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 1264
+Time: 460 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 1727
+Time: 470 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 2208
+Time: 480 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 2680
+Time: 490 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3117
+Time: 500 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3495
+Time: 510 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3793
+Time: 520 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3995
+Time: 530 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 4089
+Time: 540 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 4070
+Time: 550 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3939
+Time: 560 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3704
+Time: 570 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3377
+Time: 580 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 2977
+Time: 590 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 2525
+Time: 600 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 2048
+Time: 610 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 1570
+Time: 620 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 1118
+Time: 630 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 718
+Time: 640 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 391
+Time: 650 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 156
+Time: 660 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 25
+Time: 670 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 6
+Time: 680 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 100
+Time: 690 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 302
+Time: 700 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 600
+Time: 710 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 978
+Time: 720 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 1415
+Time: 730 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 1887
+Time: 740 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 2368
+Time: 750 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 2831
+Time: 760 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3251
+Time: 770 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3604
+Time: 780 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3872
+Time: 790 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 4038
+Time: 800 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 4095
+Time: 810 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 4038
+Time: 820 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3872
+Time: 830 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3604
+Time: 840 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 3251
+Time: 850 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 2831
+Time: 860 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 2368
+Time: 870 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 1887
+Time: 880 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 1415
+Time: 890 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 978
+Time: 900 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 600
+Time: 910 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 302
+Time: 920 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 100
+Time: 930 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 6
+Time: 940 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 25
+Time: 950 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 156
+Time: 960 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 391
+Time: 970 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 718
+Time: 980 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 1118
+Time: 990 ns  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
+Note: Sample_SI: 1570
+Time: 1 us  Iteration: 0  Process: /goertzel_tb/Stimulus_Process  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sim_1/new/goertzel_tb.vhd
