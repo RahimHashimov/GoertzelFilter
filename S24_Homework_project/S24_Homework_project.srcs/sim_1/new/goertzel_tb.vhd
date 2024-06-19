@@ -1,44 +1,74 @@
-LIBRARY ieee;
-USE ieee.std_logic_1164.ALL;
-USE ieee.numeric_std.ALL;
-USE ieee.std_logic_textio.ALL;
+-- goertzel_tb.vhd
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+use IEEE.STD_LOGIC_TEXTIO.ALL;
+library STD;
+use STD.TEXTIO.ALL;
 
-LIBRARY std;
-USE std.textio.ALL;
+entity goertzel_tb is
+end entity goertzel_tb;
 
-ENTITY goertzel_tb IS
-END ENTITY goertzel_tb;
+architecture Behavioral of goertzel_tb is
 
-ARCHITECTURE Behavioral OF goertzel_tb IS
-
-    COMPONENT goertzel IS
-        GENERIC (
-            N : POSITIVE := 135;
-            SIG_BW : POSITIVE := 12;
-            INT_BW : POSITIVE := 20
+    component goertzel is
+        generic (
+            N : positive := 135;
+            SIG_BW : positive := 12;
+            INT_BW : positive := 20
         );
-        PORT (
-            Clk_CI : IN STD_LOGIC;
-            Rst_RBI : IN STD_LOGIC;
-            Sample_SI : IN UNSIGNED(SIG_BW - 1 DOWNTO 0);
-            Magnitude_sq_SO : OUT SIGNED(INT_BW - 1 DOWNTO 0);
-            En_SI : IN STD_LOGIC;
-            Done_SO : OUT STD_LOGIC
+        port (
+            Clk_CI : in std_logic;
+            Rst_RBI : in std_logic;
+            Sample_SI : in unsigned(SIG_BW - 1 downto 0);
+            Magnitude_sq_SO : out signed(INT_BW - 1 downto 0);
+            En_SI : in std_logic;
+            Done_SO : out std_logic
         );
-    END COMPONENT;
+    end component;
 
-    SIGNAL Clk_CI : STD_LOGIC := '0';
-    SIGNAL Rst_RBI : STD_LOGIC := '1';
-    SIGNAL Sample_SI : UNSIGNED(11 DOWNTO 0) := (others => '0');
-    SIGNAL Magnitude_sq_SO : SIGNED(19 DOWNTO 0);
-    SIGNAL En_SI : STD_LOGIC := '0';
-    SIGNAL Done_SO : STD_LOGIC;
+    signal Clk_CI : std_logic := '0';
+    signal Rst_RBI : std_logic := '1';
+    signal Sample_SI : unsigned(11 downto 0) := (others => '0');
+    signal Magnitude_sq_SO : signed(19 downto 0);
+    signal En_SI : std_logic := '0';
+    signal Done_SO : std_logic;
 
-    CONSTANT Clk_Period : TIME := 10 ns;
+    constant Clk_Period : time := 10 ns;
+    constant MAX_STRING_LENGTH : integer := 100;
 
-BEGIN
+    -- Helper function to pad strings
+    function pad_string(input_str : string; target_length : integer) return string is
+        variable padded_str : string(1 to target_length);
+        variable i : integer;
+    begin
+        for i in input_str'range loop
+            padded_str(i) := input_str(i);
+        end loop;
+        for i in input_str'length + 1 to target_length loop
+            padded_str(i) := ' ';
+        end loop;
+        return padded_str;
+    end function;
+
+    -- Helper function to trim strings
+    function trim(s : string) return string is
+        variable result : string(1 to s'length);
+        variable i, last_non_space : integer;
+    begin
+        last_non_space := s'length;
+        for i in s'range loop
+            result(i) := s(i);
+            if s(i) /= ' ' then
+                last_non_space := i;
+            end if;
+        end loop;
+        return result(1 to last_non_space);
+    end function;
+
+begin
     UUT: goertzel
-        PORT MAP (
+        port map (
             Clk_CI => Clk_CI,
             Rst_RBI => Rst_RBI,
             Sample_SI => Sample_SI,
@@ -48,173 +78,114 @@ BEGIN
         );
 
     -- Clock generation process
-    Clock_Process: PROCESS
-    BEGIN
-        WHILE TRUE LOOP
+    Clock_Process: process
+    begin
+        while true loop
             Clk_CI <= '1';
-            WAIT FOR Clk_Period / 2;
+            wait for Clk_Period / 2;
             Clk_CI <= '0';
-            WAIT FOR Clk_Period / 2;
-        END LOOP;
-    END PROCESS;
+            wait for Clk_Period / 2;
+        end loop;
+    end process;
 
-    Stimulus_Process: PROCESS
-        VARIABLE file_line : LINE;
-        VARIABLE var_data : INTEGER;
-        FILE infile : TEXT;
-        VARIABLE Sample_SI_var : UNSIGNED(11 DOWNTO 0);
-    BEGIN
-        -- eNr the initial setup
-        WAIT FOR 100 ns;
+    Stimulus_Process: process
+        variable file_line : line;
+        variable var_data : integer;
+        file infile : text;
+        variable Sample_SI_var : unsigned(11 downto 0);
+        variable var_expected : signed(19 downto 0);
+        file expected_file : text;
+        variable expected_line : line;
+        variable expected_data : string(1 to MAX_STRING_LENGTH);
+        variable waveform_name : string(1 to MAX_STRING_LENGTH);
+        variable expected_value : integer;
+    begin
+        -- Initialize the setup
+        wait for 100 ns;
         Rst_RBI <= '0';
---        WAIT FOR 100 ns; -- Give some time for the reset to settle
+
         -- Enable the filter
         En_SI <= '1';
-        -- Read waveforms
-        -- Sine waveforms
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/sine_wave_150000Hz_0deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/sine_wave_150000Hz_30deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/sine_wave_150000Hz_45deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/sine_wave_150000Hz_90deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/sine_wave_150000Hz_120deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);
-        -- Square waveforms
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/square_wave_150000Hz_0deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/square_wave_150000Hz_30deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/square_wave_150000Hz_45deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/square_wave_150000Hz_90deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/square_wave_150000Hz_120deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);    
-        -- Triangle waveforms
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/triangle_wave_150000Hz_0deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);   
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/triangle_wave_150000Hz_30deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);       
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/triangle_wave_150000Hz_45deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/triangle_wave_150000Hz_90deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);       
-        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/triangle_wave_150000Hz_120deg.txt", READ_MODE);
-        WHILE NOT ENDFILE(infile) LOOP
-            READLINE(infile, file_line);
-            READ(file_line, var_data);
-            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
-            Sample_SI <= Sample_SI_var;
-            WAIT FOR Clk_Period;
-        END LOOP;
-        FILE_CLOSE(infile);        
+
+        -- Open expected results file
+        file_open(expected_file, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/expected_results.txt", read_mode);
+
+        -- Process each waveform file
+        for waveform in 0 to 14 loop
+            case waveform is
+                when 0 =>
+                    waveform_name := pad_string("sine_wave_150000Hz_0deg", MAX_STRING_LENGTH);
+                when 1 =>
+                    waveform_name := pad_string("sine_wave_150000Hz_30deg", MAX_STRING_LENGTH);
+                when 2 =>
+                    waveform_name := pad_string("sine_wave_150000Hz_45deg", MAX_STRING_LENGTH);
+                when 3 =>
+                    waveform_name := pad_string("sine_wave_150000Hz_90deg", MAX_STRING_LENGTH);
+                when 4 =>
+                    waveform_name := pad_string("sine_wave_150000Hz_120deg", MAX_STRING_LENGTH);
+                when 5 =>
+                    waveform_name := pad_string("square_wave_150000Hz_0deg", MAX_STRING_LENGTH);
+                when 6 =>
+                    waveform_name := pad_string("square_wave_150000Hz_30deg", MAX_STRING_LENGTH);
+                when 7 =>
+                    waveform_name := pad_string("square_wave_150000Hz_45deg", MAX_STRING_LENGTH);
+                when 8 =>
+                    waveform_name := pad_string("square_wave_150000Hz_90deg", MAX_STRING_LENGTH);
+                when 9 =>
+                    waveform_name := pad_string("square_wave_150000Hz_120deg", MAX_STRING_LENGTH);
+                when 10 =>
+                    waveform_name := pad_string("triangle_wave_150000Hz_0deg", MAX_STRING_LENGTH);
+                when 11 =>
+                    waveform_name := pad_string("triangle_wave_150000Hz_30deg", MAX_STRING_LENGTH);
+                when 12 =>
+                    waveform_name := pad_string("triangle_wave_150000Hz_45deg", MAX_STRING_LENGTH);
+                when 13 =>
+                    waveform_name := pad_string("triangle_wave_150000Hz_90deg", MAX_STRING_LENGTH);
+                when others =>
+                    waveform_name := pad_string("triangle_wave_150000Hz_120deg", MAX_STRING_LENGTH);
+            end case;
+
+            -- Open the waveform file
+            file_open(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/" & trim(waveform_name) & ".txt", read_mode);
+
+            -- Read and apply waveforms
+            while not endfile(infile) loop
+                readline(infile, file_line);
+                read(file_line, var_data);
+                Sample_SI_var := to_unsigned(var_data, Sample_SI_var'length);
+                Sample_SI <= Sample_SI_var;
+                wait for Clk_Period;
+            end loop;
+            file_close(infile);
+
+            -- Wait for processing to complete
+            wait for 100 ns;
+
+            -- Read expected value
+            while not endfile(expected_file) loop
+                readline(expected_file, expected_line);
+                read(expected_line, expected_data);
+                if trim(expected_data(1 to waveform_name'length)) = trim(waveform_name) then
+                    read(expected_line, expected_value);
+                    exit;
+                end if;
+            end loop;
+
+            -- Compare with expected result
+            var_expected := to_signed(expected_value, Magnitude_sq_SO'length);
+            assert resize(var_expected, Magnitude_sq_SO'length) = Magnitude_sq_SO
+            report "FAIL, Expected Magnitude_sq_SO: " & integer'image(to_integer(var_expected)) &
+                   " Actual: " & integer'image(to_integer(Magnitude_sq_SO))
+            severity warning;
+
+        end loop;
+
+        file_close(expected_file);
+
         -- Disable the filter
         En_SI <= '0';
 
-        -- Wait and observe for a longer period
-        WAIT ;
+        wait;
+    end process;
 
-    END PROCESS;
-
-END ARCHITECTURE Behavioral;
+end architecture Behavioral;

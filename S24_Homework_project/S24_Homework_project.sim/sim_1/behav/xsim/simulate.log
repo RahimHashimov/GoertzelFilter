@@ -1068,4 +1068,36 @@ Time: 970 ns  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microel
 Note: Sample_SI: 3995
 Time: 980 ns  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
 Note: Sum: -148655172
-Time: 980 ns  Iterati
+Time: 980 ns  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: s0: 170199
+Time: 980 ns  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: s1_D: 399290
+Time: 980 ns  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: s2_D: -422196
+Time: 980 ns  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: Magnitude_sq_SO: 493620
+Time: 980 ns  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: Sample_SI: 3793
+Time: 990 ns  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: Sum: -124446658
+Time: 990 ns  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: s0: -145172
+Time: 990 ns  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: s1_D: 170199
+Time: 990 ns  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: s2_D: 399290
+Time: 990 ns  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: Magnitude_sq_SO: 0
+Time: 990 ns  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: Sample_SI: 3495
+Time: 1 us  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: Sum: -267695852
+Time: 1 us  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: s0: -121530
+Time: 1 us  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: s1_D: -145172
+Time: 1 us  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: s2_D: 170199
+Time: 1 us  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
+Note: Magnitude_sq_SO: 0
+Time: 1 us  Iteration: 1  Process: /goertzel_tb/UUT/line__37  File: D:/Microelectronics_HWSW Co-Design/S24_Homework_project/S24_Homework_project.srcs/sources_1/new/goertzel.vhd
