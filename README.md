@@ -19,6 +19,15 @@ This project involves the design and verification of a Goertzel Filter. The filt
 
      - **Intermediate Sum Calculation in Goertzel Algorithm**:
         <br>This process is part of the Goertzel algorithm that calculates the intermediate sum `Sum`. It converts the 12-bit unsigned input `Sample_SI` to a 20-bit signed value for internal processing. The sum is computed by combining the converted input, a scaled previous state `s1_D`, and an adjusted previous state `s2_D`. The result is then truncated to fit the 20-bit internal width and assigned to the state variable `s0`. The state variables s1_D and `s2_D` are updated for the next iteration, where `s1_D` takes the value of `s0` and `s2_D` takes the value of `s1_D`.
+        <br>
+        - **Sum**: Intermediate sum combining the input sample and scaled previous states.
+        - **s0**: Current state variable holding the processed sum.
+        - **s1_D**: Previous state variable updated to the current state s0.
+        - **s2_D**: Two-step previous state variable updated to the previous state s1_D.
+        - **C**: Constant used for scaling in the Goertzel algorithm.
+        - **LSB_TRUNC**: Truncation constant for least significant bits.
+        - **MAG_TRUNC**: Truncation constant for magnitude.
+
         ```vhdl
         Sum <= resize(SIGNED('0' & Sample_SI), INT_BW + LSB_TRUNC) +
         resize(SHIFT_RIGHT(C * s1_D, C_F - LSB_TRUNC), INT_BW + LSB_TRUNC) -
