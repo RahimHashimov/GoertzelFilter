@@ -36,7 +36,6 @@ This project involves the design and verification of a Goertzel Filter. The filt
    - Perform research on the state of the art (SoA) for Goertzel ASIC and FPGA implementations using sources like IEEExplore.
 
 3. **Design Specifications**
-   - Develop a Goertzel Filter according to the following specifications:
      - Clk_CI: Clock input signal that synchronizes the processing.
      - Rst_RBI: Active-low reset signal to initialize the filter.
      - Sample_SI: 12-bit unsigned input signal representing the sampled data.
