@@ -113,16 +113,16 @@ This project involves the design and verification of a Goertzel Filter. The filt
 
 6. **Usage**
 
-      **Setting Up**
-      - Ensure all VHDL files are compiled using a suitable VHDL compiler.
-      - We have used Vivado Design Suite compliler. However, you may choose another compliler as well.
-      - Place place all the files within the same directory to ensure smooth operation.
+      ## Setting Up
+         - Ensure all VHDL files are compiled using a suitable VHDL compiler.
+         - We have used Vivado Design Suite compliler. However, you may choose another compliler as well.
+         - Place place all the files within the same directory to ensure smooth operation.
 
-      **Running the Testbench**
+      ## Running the Testbench
       - Execute the VHDL testbench to verify the filter's performance against the provided test cases.
       - Use simulation to view the generate plots for the clock, the input sample, output values for Goertzel filter, and etc.
 
-      **Analysis**
+      ## Analysis
       - Analyze the output to ensure the filter detects the specified frequencies correctly.
 
 7. ***Contributions***
