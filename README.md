@@ -18,7 +18,7 @@ This project involves the design and verification of a Goertzel Filter. The filt
 1. **Goertzel Algorithm Description**
 
      - **Intermediate Sum Calculation in Goertzel Algorithm**:
-        <br>This process is part of the Goertzel algorithm that calculates the intermediate sum `Sum`. It converts the 12-bit unsigned input `Sample_SI` to a 20-bit signed value for internal processing. The sum is computed by combining the converted input, a scaled previous state `s1_D`, and an adjusted previous state `s2_D`. The result is then truncated to fit the 20-bit internal width and assigned to the state variable `s0`. The state variables s1_D and `s2_D` are updated for the next iteration, where `s1_D` takes the value of `s0` and `s2_D` takes the value of `s1_D`.
+        <br>This process is part of the Goertzel algorithm that calculates the intermediate sum `Sum`. It converts the 12-bit unsigned input `Sample_SI` to a 20-bit signed value for internal processing. The sum is computed by combining the converted input, a scaled previous   state `s1_D`, and an adjusted previous state `s2_D`. The result is then truncated to fit the 20-bit internal width and assigned to the state variable `s0`. The state variables s1_D and `s2_D` are updated for the next iteration, where `s1_D` takes the value of `s0` and `s2_D` takes the value of `s1_D`.
         <br>
         - **Sum**: Intermediate sum combining the input sample and scaled previous states.
         - **s0**: Current state variable holding the processed sum.
@@ -72,12 +72,37 @@ This project involves the design and verification of a Goertzel Filter. The filt
 
 
 4. **Verification**
-   - Verify the design using a VHDL testbench with stimuli data generated in Octave or Matlab.
-   - Test Cases:
-     - **Sine Waves**: 150 kHz, 149 kHz, 151 kHz, 5 kHz, 200 kHz
-     - **Square Waves**: 150 kHz, 16 kHz, 10 kHz, 200 kHz
-     - **Triangle Waves**: 150 kHz, 149 kHz, 151 kHz, 5 kHz, 200 kHz
-     - **Phase Angles**: 0°, 30°, 45°, 90°, 120°
+     - ### Explanation
+
+        <br>The provided VHDL code reads expected values from a file and compares them with the actual output of the Goertzel filter. The process is as follows:
+
+        - **Reading Expected Value**:<br>
+          - The loop iterates through each line of the expected value file.
+          - It reads each line into `expected_line` and extracts `expected_data`.
+          - It compares the beginning part of `expected_data` with `waveform_name`.
+          - If they match, it reads the `expected_value` and exits the loop.
+          ```vhdl
+            -- Read expected value
+            while not endfile(expected_file) loop
+               readline(expected_file, expected_line);
+               read(expected_line, expected_data);
+               if trim(expected_data(1 to waveform_name'length)) = trim(waveform_name) then
+                   read(expected_line, expected_value);
+                   exit;
+               end if;
+            end loop;
+
+        - **Comparison with Expected Result**:<br>
+          - The `expected_value` is converted to a signed value with the same length as `Magnitude_sq_SO`.
+          - It checks if the resized expected value matches `Magnitude_sq_SO`.
+          - If they do not match, it reports a failure message indicating the expected and actual values, with a severity level of "warning".
+           ```vhdl
+            -- Compare with expected result
+            var_expected := to_signed(expected_value, Magnitude_sq_SO'length);
+            assert resize(var_expected, Magnitude_sq_SO'length) = Magnitude_sq_SO
+            report "FAIL, Expected Magnitude_sq_SO: " & integer'image(to_integer(var_expected)) &
+                   " Actual: " & integer'image(to_integer(Magnitude_sq_SO))
+            severity warning;
 
 ## Files and Directories
 
