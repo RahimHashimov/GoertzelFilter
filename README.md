@@ -37,15 +37,14 @@ This project involves the design and verification of a Goertzel Filter. The filt
 
 3. **Design Specifications**
    - Develop a Goertzel Filter according to the following specifications:
-     - **VHDL Code**: Synthesizable
-     - **Number of Samples (N)**: 135
-     - **Data Types**:
-       - Input: 12-bit unsigned (offset binary numbers)
-       - Internal: 20-bit signed (2's complement)
-     - **Sample Frequency**: 4 MHz
-     - **Signal Frequency to Detect**: 150 kHz
-     - **Output**: Signed number indicating the level
-     ![Enhanced Sketch of Goertzel Filter Ports](./goertzel_filter.PNG)
+     - Clk_CI: Clock input signal that synchronizes the processing.
+     - Rst_RBI: Active-low reset signal to initialize the filter.
+     - Sample_SI: 12-bit unsigned input signal representing the sampled data.
+     - Magnitude_sq_SO: Output signal providing the squared magnitude of the detected frequency.
+     - En_SI: Enable signal to start the filter processing.
+     - Done_SO: Output signal indicating the completion of processing.
+
+     ![Sketch of Goertzel Filter](./goertzel_filter.PNG)
 
 
 4. **Verification**
