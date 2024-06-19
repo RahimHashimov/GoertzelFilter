@@ -15,10 +15,7 @@ ARCHITECTURE Behavioral OF goertzel_tb IS
         GENERIC (
             N : POSITIVE := 135;
             SIG_BW : POSITIVE := 12;
-            INT_BW : POSITIVE := 20;
-            LSB_TRUNC : POSITIVE := 5;
-            MAG_TRUNC : POSITIVE := 11;
-            C_F : POSITIVE := 17 -- # of bits of fractional part of C
+            INT_BW : POSITIVE := 20
         );
         PORT (
             Clk_CI : IN STD_LOGIC;
@@ -62,46 +59,161 @@ BEGIN
     END PROCESS;
 
     Stimulus_Process: PROCESS
-        FILE infile : TEXT;
         VARIABLE file_line : LINE;
         VARIABLE var_data : INTEGER;
+        FILE infile : TEXT;
+        VARIABLE Sample_SI_var : UNSIGNED(11 DOWNTO 0);
     BEGIN
-        -- Initial setup
+        -- eNr the initial setup
         WAIT FOR 100 ns;
         Rst_RBI <= '0';
-        WAIT FOR 100 ns;
-
+--        WAIT FOR 100 ns; -- Give some time for the reset to settle
         -- Enable the filter
         En_SI <= '1';
-        report "Enabling the filter";
-
-        -- Open input signal file
+        -- Read waveforms
+        -- Sine waveforms
         FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/sine_wave_150000Hz_0deg.txt", READ_MODE);
-        report "Opening file: sine_wave_150000Hz_0deg.txt";
-
-        -- Read and apply stimulus
         WHILE NOT ENDFILE(infile) LOOP
             READLINE(infile, file_line);
             READ(file_line, var_data);
-            Sample_SI <= TO_UNSIGNED(var_data, Sample_SI'LENGTH);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
             WAIT FOR Clk_Period;
-            report "Sample_SI: " & integer'image(to_integer(Sample_SI));
         END LOOP;
         FILE_CLOSE(infile);
-        report "File closed";
-
-        -- Wait for Done_SO to be asserted
-        WAIT UNTIL Done_SO = '1';
-
-        -- Report the magnitude
-        report "Magnitude_sq_SO: " & integer'image(to_integer(Magnitude_sq_SO));
-
+        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/sine_wave_150000Hz_30deg.txt", READ_MODE);
+        WHILE NOT ENDFILE(infile) LOOP
+            READLINE(infile, file_line);
+            READ(file_line, var_data);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
+            WAIT FOR Clk_Period;
+        END LOOP;
+        FILE_CLOSE(infile);
+        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/sine_wave_150000Hz_45deg.txt", READ_MODE);
+        WHILE NOT ENDFILE(infile) LOOP
+            READLINE(infile, file_line);
+            READ(file_line, var_data);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
+            WAIT FOR Clk_Period;
+        END LOOP;
+        FILE_CLOSE(infile);
+        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/sine_wave_150000Hz_90deg.txt", READ_MODE);
+        WHILE NOT ENDFILE(infile) LOOP
+            READLINE(infile, file_line);
+            READ(file_line, var_data);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
+            WAIT FOR Clk_Period;
+        END LOOP;
+        FILE_CLOSE(infile);
+        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/sine_wave_150000Hz_120deg.txt", READ_MODE);
+        WHILE NOT ENDFILE(infile) LOOP
+            READLINE(infile, file_line);
+            READ(file_line, var_data);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
+            WAIT FOR Clk_Period;
+        END LOOP;
+        FILE_CLOSE(infile);
+        -- Square waveforms
+        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/square_wave_150000Hz_0deg.txt", READ_MODE);
+        WHILE NOT ENDFILE(infile) LOOP
+            READLINE(infile, file_line);
+            READ(file_line, var_data);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
+            WAIT FOR Clk_Period;
+        END LOOP;
+        FILE_CLOSE(infile);
+        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/square_wave_150000Hz_30deg.txt", READ_MODE);
+        WHILE NOT ENDFILE(infile) LOOP
+            READLINE(infile, file_line);
+            READ(file_line, var_data);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
+            WAIT FOR Clk_Period;
+        END LOOP;
+        FILE_CLOSE(infile);
+        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/square_wave_150000Hz_45deg.txt", READ_MODE);
+        WHILE NOT ENDFILE(infile) LOOP
+            READLINE(infile, file_line);
+            READ(file_line, var_data);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
+            WAIT FOR Clk_Period;
+        END LOOP;
+        FILE_CLOSE(infile);
+        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/square_wave_150000Hz_90deg.txt", READ_MODE);
+        WHILE NOT ENDFILE(infile) LOOP
+            READLINE(infile, file_line);
+            READ(file_line, var_data);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
+            WAIT FOR Clk_Period;
+        END LOOP;
+        FILE_CLOSE(infile);
+        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/square_wave_150000Hz_120deg.txt", READ_MODE);
+        WHILE NOT ENDFILE(infile) LOOP
+            READLINE(infile, file_line);
+            READ(file_line, var_data);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
+            WAIT FOR Clk_Period;
+        END LOOP;
+        FILE_CLOSE(infile);    
+        -- Triangle waveforms
+        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/triangle_wave_150000Hz_0deg.txt", READ_MODE);
+        WHILE NOT ENDFILE(infile) LOOP
+            READLINE(infile, file_line);
+            READ(file_line, var_data);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
+            WAIT FOR Clk_Period;
+        END LOOP;
+        FILE_CLOSE(infile);   
+        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/triangle_wave_150000Hz_30deg.txt", READ_MODE);
+        WHILE NOT ENDFILE(infile) LOOP
+            READLINE(infile, file_line);
+            READ(file_line, var_data);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
+            WAIT FOR Clk_Period;
+        END LOOP;
+        FILE_CLOSE(infile);       
+        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/triangle_wave_150000Hz_45deg.txt", READ_MODE);
+        WHILE NOT ENDFILE(infile) LOOP
+            READLINE(infile, file_line);
+            READ(file_line, var_data);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
+            WAIT FOR Clk_Period;
+        END LOOP;
+        FILE_CLOSE(infile);
+        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/triangle_wave_150000Hz_90deg.txt", READ_MODE);
+        WHILE NOT ENDFILE(infile) LOOP
+            READLINE(infile, file_line);
+            READ(file_line, var_data);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
+            WAIT FOR Clk_Period;
+        END LOOP;
+        FILE_CLOSE(infile);       
+        FILE_OPEN(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/triangle_wave_150000Hz_120deg.txt", READ_MODE);
+        WHILE NOT ENDFILE(infile) LOOP
+            READLINE(infile, file_line);
+            READ(file_line, var_data);
+            Sample_SI_var := TO_UNSIGNED(var_data, Sample_SI_var'LENGTH);
+            Sample_SI <= Sample_SI_var;
+            WAIT FOR Clk_Period;
+        END LOOP;
+        FILE_CLOSE(infile);        
         -- Disable the filter
         En_SI <= '0';
-        report "Disabling the filter";
 
-        -- Wait and observe
-        WAIT;
+        -- Wait and observe for a longer period
+        WAIT ;
 
     END PROCESS;
 
