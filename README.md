@@ -26,7 +26,7 @@ This project involves the design and verification of a Goertzel Filter. The filt
         s0 <= Sum(INT_BW + LSB_TRUNC - 1 DOWNTO LSB_TRUNC); 
         s1_D <= s0;
         s2_D <= s1_D;
-2. **Intermediate Sum Calculation in Goertzel Algorithm**:
+2. **Magnitude Calculation in Goertzel Algorithm**:
         <br>This section calculates the squared magnitude of the detected frequency. Intermediate products (`temp_product1`, `temp_product2`, and `temp_product3`) are computed and summed to get the intermediate sum `temp_sum`. The result is clamped to ensure it is non-negative and fits within the specified bit width, then assigned to the output signal `Magnitude_sq_SO`.
         ```vhdl
                 temp_sum <= temp_product1 + temp_product2 - temp_product3;
@@ -46,7 +46,7 @@ This project involves the design and verification of a Goertzel Filter. The filt
                     magnitude_clamped <= (OTHERS => '0');
                 END IF;  -- Assign the clamped magnitude to the output port
                 Magnitude_sq_SO <= magnitude_clamped;
-                
+
 2. **Literature Research**
    - Perform research on the state of the art (SoA) for Goertzel ASIC and FPGA implementations using sources like IEEExplore.
 
