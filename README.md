@@ -44,7 +44,8 @@ This project involves the design and verification of a Goertzel Filter. The filt
                 -- Ensure magnitude_clamped is non-negative
                 IF magnitude_clamped < 0 THEN
                     magnitude_clamped <= (OTHERS => '0');
-                END IF;  -- Assign the clamped magnitude to the output port
+                END IF;  
+                -- Assign the clamped magnitude to the output port
                 Magnitude_sq_SO <= magnitude_clamped;
 
 2. **Literature Research**
