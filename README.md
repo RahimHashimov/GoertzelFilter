@@ -72,7 +72,6 @@ This project involves the design and verification of a Goertzel Filter. The filt
 
 
 4. **Verification**
-     - ### Explanation
 
         <br>The provided VHDL code reads expected values from a file and compares them with the actual output of the Goertzel filter. The process is as follows:
 
