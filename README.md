@@ -106,8 +106,9 @@ This project involves the design and verification of a Goertzel Filter. The filt
 
 ## Files and Directories
 
-- **VHDL Code**: Contains the synthesizable VHDL files for the Goertzel Filter.
-- **Testbench**: VHDL testbench files and generated stimuli data.
+- **GoertzelFilterCodeAssignment**: Contains the  VHDL files and Matlab files (for the waves and generation 
+                                    and expectected output values) for the Goertzel Filter.
+                                    
 - **Documentation**: Research papers and documentation on the Goertzel Algorithm and its implementations.
 
 ## Usage
