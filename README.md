@@ -17,7 +17,7 @@ This project involves the design and verification of a Goertzel Filter. The filt
 
 1. **Goertzel Algorithm Description**
 
-    ** Intermediate Sum Calculation in Goertzel Algorithm**:
+     - **Intermediate Sum Calculation in Goertzel Algorithm**:
      - This process is part of the Goertzel algorithm that calculates the intermediate sum `Sum`. It converts the 12-bit unsigned input `Sample_SI` to a 20-bit signed value for internal processing. The sum is computed by combining the converted input, a scaled previous state `s1_D`, and an adjusted previous state `s2_D`. The result is then truncated to fit the 20-bit internal width and assigned to the state variable `s0`
      - **Input Sample Conversion**: Converts the 12-bit unsigned input sample `Sample_SI` to a 20-bit signed value.
      - **Scaled Previous State**: Multiplies the previous state `s1_D` by the constant `C` and scales it down.
