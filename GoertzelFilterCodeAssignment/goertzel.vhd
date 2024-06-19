@@ -32,7 +32,7 @@ ARCHITECTURE Behavioral OF goertzel IS
     SIGNAL Active_V, Done_Flag : STD_LOGIC;
     SIGNAL magnitude_internal : SIGNED(2 * INT_BW - 1 DOWNTO 0); -- Intermediate signal with extended range
     SIGNAL magnitude_clamped : SIGNED(INT_BW - 1 DOWNTO 0); -- Clamped magnitude for final output
-    CONSTANT C : SIGNED(INT_BW + C_F - 1 DOWNTO 0) := TO_SIGNED(1019861, INT_BW + C_F); -- Manually calculated scaling constant
+    CONSTANT C : SIGNED(INT_BW + C_F - 1 DOWNTO 0) := TO_SIGNED(509336, INT_BW + C_F); -- Manually calculated scaling constant
 BEGIN
     PROCESS (Clk_CI)
     BEGIN
