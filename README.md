@@ -76,7 +76,7 @@ This project involves the design and verification of a Goertzel Filter. The filt
 
         <br>The provided VHDL code reads expected values from a file and compares them with the actual output of the Goertzel filter. The process is as follows:
 
-        - **Reading Expected Value**:<br>
+        - #### Reading Expected Value :<br>
           - The loop iterates through each line of the expected value file.
           - It reads each line into `expected_line` and extracts `expected_data`.
           - It compares the beginning part of `expected_data` with `waveform_name`.
@@ -92,7 +92,7 @@ This project involves the design and verification of a Goertzel Filter. The filt
                end if;
             end loop;
 
-        - **Comparison with Expected Result**:<br>
+        - #### Comparison with Expected Result:<br>
           - The `expected_value` is converted to a signed value with the same length as `Magnitude_sq_SO`.
           - It checks if the resized expected value matches `Magnitude_sq_SO`.
           - If they do not match, it reports a failure message indicating the expected and actual values, with a severity level of "warning".
