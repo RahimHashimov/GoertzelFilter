@@ -45,7 +45,7 @@ This project involves the design and verification of a Goertzel Filter. The filt
      - **Sample Frequency**: 4 MHz
      - **Signal Frequency to Detect**: 150 kHz
      - **Output**: Signed number indicating the level
-     ![Enhanced Sketch of Goertzel Filter Ports](./goertzel_filter.png)
+     ![Enhanced Sketch of Goertzel Filter Ports](./goertzel_filter.PNG)
 
 
 4. **Verification**
