@@ -26,20 +26,27 @@ This project involves the design and verification of a Goertzel Filter. The filt
         s0 <= Sum(INT_BW + LSB_TRUNC - 1 DOWNTO LSB_TRUNC); 
         s1_D <= s0;
         s2_D <= s1_D;
+2. **Intermediate Sum Calculation in Goertzel Algorithm**:
+        <br>This section calculates the squared magnitude of the detected frequency. Intermediate products (`temp_product1`, `temp_product2`, and `temp_product3`) are computed and summed to get the intermediate sum `temp_sum`. The result is clamped to ensure it is non-negative and fits within the specified bit width, then assigned to the output signal `Magnitude_sq_SO`.
+        ```vhdl
+                temp_sum <= temp_product1 + temp_product2 - temp_product3;
 
-     - **Input Sample Conversion**: Converts the 12-bit unsigned input sample `Sample_SI` to a 20-bit signed value.
-     - **Scaled Previous State**: Multiplies the previous state `s1_D` by the constant `C` and scales it down.
-     - **Previous State Adjustment**: Adjusts the second previous state `s2_D` by scaling it before subtraction.
-     - **Summation**: Sums the converted input sample, scaled previous state, and adjusted second previous state.
-     - **State Variable Update**: Truncates the result to fit the bit width of `s0`.
+                -- Ensure non-negative magnitude
+                IF temp_sum < 0 THEN
+                    magnitude_internal <= (OTHERS => '0');
+                ELSE
+                    magnitude_internal <= temp_sum;
+                END IF;
 
-   - **Explanation of Truncation and Shifting**:
-     - **Truncation**: Ensures signals fit within defined bit widths to prevent overflow.
-     - **Right Shifting**: Scales down products to match bit widths.
-     - **Left Shifting**: Scales values appropriately in the recurrence relation.
+                -- Improved clamping to handle intermediate range values
+                magnitude_clamped <= resize(magnitude_internal(2 * INT_BW - 1 DOWNTO MAG_TRUNC), INT_BW);
 
-
-
+                -- Ensure magnitude_clamped is non-negative
+                IF magnitude_clamped < 0 THEN
+                    magnitude_clamped <= (OTHERS => '0');
+                END IF;  -- Assign the clamped magnitude to the output port
+                Magnitude_sq_SO <= magnitude_clamped;
+                
 2. **Literature Research**
    - Perform research on the state of the art (SoA) for Goertzel ASIC and FPGA implementations using sources like IEEExplore.
 
