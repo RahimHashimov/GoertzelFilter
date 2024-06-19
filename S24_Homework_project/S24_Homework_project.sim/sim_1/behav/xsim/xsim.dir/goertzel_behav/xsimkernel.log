@@ -1,7 +1,0 @@
-Running: xsim.dir/goertzel_behav/xsimk.exe -simmode gui -wdb goertzel_behav.wdb -simrunnum 0 -socket 51672
-Design successfully loaded
-Design Loading Memory Usage: 7252 KB (Peak: 7252 KB)
-Design Loading CPU Usage: 46 ms
-Simulation completed
-Simulation Memory Usage: 7636 KB (Peak: 7636 KB)
-Simulation CPU Usage: 62 ms
