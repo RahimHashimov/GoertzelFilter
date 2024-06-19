@@ -108,17 +108,19 @@ This project involves the design and verification of a Goertzel Filter. The filt
 
 - **GoertzelFilterCodeAssignment**: Contains the  VHDL files and Matlab files (for the waves and generation 
                                     and expectected output values) for the Goertzel Filter.
-                                    
+
 - **Documentation**: Research papers and documentation on the Goertzel Algorithm and its implementations.
 
 ## Usage
 
 1. **Setting Up**
-   - Ensure all VHDL files are compiled using a suitable VHDL compiler.
-   - Place the testbench and stimuli data files in the appropriate directories.
+    - Ensure all VHDL files are compiled using a suitable VHDL compiler.
+    - We have used Vivado Design Suite compliler. However, you may choose another compliler as well.
+    - Place place all the files within the same directory to ensure smooth operation.
 
 2. **Running the Testbench**
    - Execute the VHDL testbench to verify the filter's performance against the provided test cases.
+   - Use simulation to view the generate plots for the clock, the input sample, output values for Goertzel filter, and etc.
 
 3. **Analysis**
    - Analyze the output to ensure the filter detects the specified frequencies correctly.
@@ -127,6 +129,3 @@ This project involves the design and verification of a Goertzel Filter. The filt
 
 - Each team member should document their contributions in the project log.
 
-## Contact
-
-For any questions or further information, please contact Prof. Dr. Peter Schulz.
