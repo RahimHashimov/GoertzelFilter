@@ -104,31 +104,31 @@ This project involves the design and verification of a Goertzel Filter. The filt
                    " Actual: " & integer'image(to_integer(Magnitude_sq_SO))
             severity warning;
 
-## Files and Directories
+5. **Files and Directories**
 
 - **GoertzelFilterCodeAssignment**: Contains the  VHDL files and Matlab files (for the waves and generation 
                                     and expectected output values) for the Goertzel Filter.
 
 - **Documentation**: Research papers and documentation on the Goertzel Algorithm and its implementations.
 
-## Usage
+6. **Usage**
 
-1. **Setting Up**
-    - Ensure all VHDL files are compiled using a suitable VHDL compiler.
-    - We have used Vivado Design Suite compliler. However, you may choose another compliler as well.
-    - Place place all the files within the same directory to ensure smooth operation.
+      **Setting Up**
+      - Ensure all VHDL files are compiled using a suitable VHDL compiler.
+      - We have used Vivado Design Suite compliler. However, you may choose another compliler as well.
+      - Place place all the files within the same directory to ensure smooth operation.
 
-2. **Running the Testbench**
-   - Execute the VHDL testbench to verify the filter's performance against the provided test cases.
-   - Use simulation to view the generate plots for the clock, the input sample, output values for Goertzel filter, and etc.
+      **Running the Testbench**
+      - Execute the VHDL testbench to verify the filter's performance against the provided test cases.
+      - Use simulation to view the generate plots for the clock, the input sample, output values for Goertzel filter, and etc.
 
-3. **Analysis**
-   - Analyze the output to ensure the filter detects the specified frequencies correctly.
+      **Analysis**
+      - Analyze the output to ensure the filter detects the specified frequencies correctly.
 
-## Contributions
+7. ***Contributions***
 
-  - Rahim Hashimov  `25%`
-  - Ilker Kurtulan  `25%`
-  - Igor Risteski   `25%`
-  - Nhat Lam Nguyen `25%`
+    - Rahim Hashimov  `25%`
+    - Ilker Kurtulan  `25%`
+    - Igor Risteski   `25%`
+    - Nhat Lam Nguyen `25%`
 
