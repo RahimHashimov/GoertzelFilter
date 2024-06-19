@@ -92,7 +92,7 @@ This project involves the design and verification of a Goertzel Filter. The filt
                end if;
             end loop;
 
-         #### Comparison with Expected Result:<br>
+         ##### Comparison with Expected Result:<br>
           - The `expected_value` is converted to a signed value with the same length as `Magnitude_sq_SO`.
           - It checks if the resized expected value matches `Magnitude_sq_SO`.
           - If they do not match, it reports a failure message indicating the expected and actual values, with a severity level of "warning".
