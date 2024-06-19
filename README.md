@@ -127,5 +127,8 @@ This project involves the design and verification of a Goertzel Filter. The filt
 
 ## Contributions
 
-- Each team member should document their contributions in the project log.
+  - Rahim Hashimov  `25%`
+  - Ilker Kurtulan  `25%`
+  - Igor Risteski   `25%`
+  - Nhat Lam Nguyen `25%`
 
