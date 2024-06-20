@@ -79,7 +79,7 @@ if ~isempty(results_sine)
     end
     title('Magnitude Squared for Sine Waves (N=135)');
     xlabel('Frequencies (kHz)');
-    ylabel('MagnitudeSquare');
+    ylabel('Magnitude^2');
     xlim([0 200]); % Adjust x-axis limit to maximum frequency in kHz
     ylim([0 1e9]); % Adjust y-axis limit for better visualization
     xticks(xtick_values); % Set x-axis ticks to 10 kHz increments
@@ -101,7 +101,7 @@ if ~isempty(results_square)
     end
     title('Magnitude Squared for Square Waves (N=135)');
     xlabel('Frequencies (kHz)');
-    ylabel('Magnitude Square');
+    ylabel('Magnitude^2');
     xlim([0 200]); % Adjust x-axis limit to maximum frequency in kHz
     ylim([0 1e9]); % Adjust y-axis limit for better visualization
     xticks(xtick_values); % Set x-axis ticks to 10 kHz increments
@@ -123,7 +123,7 @@ if ~isempty(results_triangle)
     end
     title('Magnitude Squared for Triangle Waves (N=135)');
     xlabel('Frequencies (kHz)');
-    ylabel('Magnitude Square');
+    ylabel('Magnitude^2');
     xlim([0 200]); % Adjust x-axis limit to maximum frequency in kHz
     ylim([0 1e9]); % Adjust y-axis limit for better visualization
     xticks(xtick_values); % Set x-axis ticks to 10 kHz increments
@@ -172,10 +172,15 @@ if ~isempty(results_sine_N400)
     end
     title('Magnitude Squared for Sine Waves (N=400)');
     xlabel('Frequencies (kHz)');
-    ylabel('Magnitude Square');
+    ylabel('Magnitude Square (x10^8)');
     xlim([0 200]); % Adjust x-axis limit to maximum frequency in kHz
-    ylim([0 1e9]); % Adjust y-axis limit for better visualization
+    ylim([0 25e8]); % Adjust y-axis limit for better visualization
     xticks(xtick_values); % Set x-axis ticks to 10 kHz increments
+    yticks(0:5e8:25e8); % Custom y-tick values
+    % Format y-tick labels to include x10^8 once at the top
+    yticklabels(arrayfun(@(x) sprintf('%d', x), 0:5:25, 'UniformOutput', false));
+    ylabel('Magnitude Square');
+    text(0, 25e8, '\times10^8', 'VerticalAlignment', 'bottom', 'HorizontalAlignment', 'left', 'FontSize', 10);
     legend show;
     hold off;
 else
