@@ -79,7 +79,7 @@ if ~isempty(results_sine)
     end
     title('Magnitude Squared for Sine Waves (N=135)');
     xlabel('Frequencies (kHz)');
-    ylabel('Magnitude^2');
+    ylabel('Magnitude Square');
     xlim([0 200]); % Adjust x-axis limit to maximum frequency in kHz
     ylim([0 1e9]); % Adjust y-axis limit for better visualization
     xticks(xtick_values); % Set x-axis ticks to 10 kHz increments
@@ -101,7 +101,7 @@ if ~isempty(results_square)
     end
     title('Magnitude Squared for Square Waves (N=135)');
     xlabel('Frequencies (kHz)');
-    ylabel('Magnitude^2');
+    ylabel('Magnitude Square');
     xlim([0 200]); % Adjust x-axis limit to maximum frequency in kHz
     ylim([0 1e9]); % Adjust y-axis limit for better visualization
     xticks(xtick_values); % Set x-axis ticks to 10 kHz increments
@@ -123,7 +123,7 @@ if ~isempty(results_triangle)
     end
     title('Magnitude Squared for Triangle Waves (N=135)');
     xlabel('Frequencies (kHz)');
-    ylabel('Magnitude^2');
+    ylabel('Magnitude Square');
     xlim([0 200]); % Adjust x-axis limit to maximum frequency in kHz
     ylim([0 1e9]); % Adjust y-axis limit for better visualization
     xticks(xtick_values); % Set x-axis ticks to 10 kHz increments
