@@ -1,4 +1,3 @@
--- goertzel_tb.vhd
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
@@ -66,6 +65,86 @@ architecture Behavioral of goertzel_tb is
         return result(1 to last_non_space);
     end function;
 
+    -- Extend the waveform name list with new frequencies
+    type waveform_array is array (0 to 74) of string(1 to MAX_STRING_LENGTH);
+    constant waveform_list : waveform_array := (
+        pad_string("sine_wave_5000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_5000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_5000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_5000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_5000Hz_120deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_149000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_149000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_149000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_149000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_149000Hz_120deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_150000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_150000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_150000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_150000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_150000Hz_120deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_151000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_151000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_151000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_151000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_151000Hz_120deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_200000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_200000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_200000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_200000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("sine_wave_200000Hz_120deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_5000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_5000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_5000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_5000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_5000Hz_120deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_149000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_149000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_149000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_149000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_149000Hz_120deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_150000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_150000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_150000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_150000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_150000Hz_120deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_151000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_151000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_151000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_151000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_151000Hz_120deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_200000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_200000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_200000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_200000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("square_wave_200000Hz_120deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_5000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_5000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_5000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_5000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_5000Hz_120deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_149000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_149000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_149000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_149000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_149000Hz_120deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_150000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_150000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_150000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_150000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_150000Hz_120deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_151000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_151000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_151000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_151000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_151000Hz_120deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_200000Hz_0deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_200000Hz_30deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_200000Hz_45deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_200000Hz_90deg", MAX_STRING_LENGTH),
+        pad_string("triangle_wave_200000Hz_120deg", MAX_STRING_LENGTH)
+    );
+
 begin
     UUT: goertzel
         port map (
@@ -111,39 +190,8 @@ begin
         file_open(expected_file, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/expected_results.txt", read_mode);
 
         -- Process each waveform file
-        for waveform in 0 to 14 loop
-            case waveform is
-                when 0 =>
-                    waveform_name := pad_string("sine_wave_150000Hz_0deg", MAX_STRING_LENGTH);
-                when 1 =>
-                    waveform_name := pad_string("sine_wave_150000Hz_30deg", MAX_STRING_LENGTH);
-                when 2 =>
-                    waveform_name := pad_string("sine_wave_150000Hz_45deg", MAX_STRING_LENGTH);
-                when 3 =>
-                    waveform_name := pad_string("sine_wave_150000Hz_90deg", MAX_STRING_LENGTH);
-                when 4 =>
-                    waveform_name := pad_string("sine_wave_150000Hz_120deg", MAX_STRING_LENGTH);
-                when 5 =>
-                    waveform_name := pad_string("square_wave_150000Hz_0deg", MAX_STRING_LENGTH);
-                when 6 =>
-                    waveform_name := pad_string("square_wave_150000Hz_30deg", MAX_STRING_LENGTH);
-                when 7 =>
-                    waveform_name := pad_string("square_wave_150000Hz_45deg", MAX_STRING_LENGTH);
-                when 8 =>
-                    waveform_name := pad_string("square_wave_150000Hz_90deg", MAX_STRING_LENGTH);
-                when 9 =>
-                    waveform_name := pad_string("square_wave_150000Hz_120deg", MAX_STRING_LENGTH);
-                when 10 =>
-                    waveform_name := pad_string("triangle_wave_150000Hz_0deg", MAX_STRING_LENGTH);
-                when 11 =>
-                    waveform_name := pad_string("triangle_wave_150000Hz_30deg", MAX_STRING_LENGTH);
-                when 12 =>
-                    waveform_name := pad_string("triangle_wave_150000Hz_45deg", MAX_STRING_LENGTH);
-                when 13 =>
-                    waveform_name := pad_string("triangle_wave_150000Hz_90deg", MAX_STRING_LENGTH);
-                when others =>
-                    waveform_name := pad_string("triangle_wave_150000Hz_120deg", MAX_STRING_LENGTH);
-            end case;
+        for i in waveform_list'range loop
+            waveform_name := waveform_list(i);
 
             -- Open the waveform file
             file_open(infile, "D:/Microelectronics_HWSW Co-Design/S24_Homework_project/waveforms/" & trim(waveform_name) & ".txt", read_mode);
@@ -177,7 +225,6 @@ begin
             report "FAIL, Expected Magnitude_sq_SO: " & integer'image(to_integer(var_expected)) &
                    " Actual: " & integer'image(to_integer(Magnitude_sq_SO))
             severity warning;
-
         end loop;
 
         file_close(expected_file);
