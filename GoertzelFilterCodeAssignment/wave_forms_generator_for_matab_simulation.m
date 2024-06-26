@@ -26,9 +26,10 @@ for N = Ns
             sine_wave_12bit = uint16(sine_wave * 4095); % Convert to 12-bit unsigned
 
             % Save to both directories
-            for i = 1:length(output_dirs)
-                save_waveform(output_dirs{i}, 'sine', f, p, N, sine_wave_12bit);
+            if N == 135
+                save_waveform('waveforms', 'sine', f, p, sine_wave_12bit);
             end
+            save_waveform('waveforms_matlab_simulation', 'sine', f, p, N, sine_wave_12bit);
         end
     end
 
@@ -42,9 +43,10 @@ for N = Ns
             square_wave_12bit = uint16(square_wave * 4095); % Convert to 12-bit unsigned
 
             % Save to both directories
-            for i = 1:length(output_dirs)
-                save_waveform(output_dirs{i}, 'square', f, p, N, square_wave_12bit);
+            if N == 135
+                save_waveform('waveforms', 'square', f, p, square_wave_12bit);
             end
+            save_waveform('waveforms_matlab_simulation', 'square', f, p, N, square_wave_12bit);
         end
     end
 
@@ -58,17 +60,29 @@ for N = Ns
             triangle_wave_12bit = uint16(triangle_wave * 4095); % Convert to 12-bit unsigned
 
             % Save to both directories
-            for i = 1:length(output_dirs)
-                save_waveform(output_dirs{i}, 'triangle', f, p, N, triangle_wave_12bit);
+            if N == 135
+                save_waveform('waveforms', 'triangle', f, p, triangle_wave_12bit);
             end
+            save_waveform('waveforms_matlab_simulation', 'triangle', f, p, N, triangle_wave_12bit);
         end
     end
 end
 
 % Function to save waveform data to a file
-function save_waveform(output_dir, wave_type, f, p, N, waveform_12bit)
-    filename = sprintf('%s/%s_wave_%dHz_%ddeg_N%d.txt', output_dir, wave_type, f, p, N);
+function save_waveform(output_dir, wave_type, f, p, varargin)
+    if nargin == 6 % If N is included
+        N = varargin{1};
+        waveform_12bit = varargin{2};
+        filename = sprintf('%s/%s_wave_%dHz_%ddeg_N%d.txt', output_dir, wave_type, f, p, N);
+    else
+        waveform_12bit = varargin{1};
+        filename = sprintf('%s/%s_wave_%dHz_%ddeg.txt', output_dir, wave_type, f, p);
+    end
     fileID = fopen(filename, 'w');
+    if fileID == -1
+        error('Cannot open file: %s', filename);
+    end
     fprintf(fileID, '%d\n', waveform_12bit);
     fclose(fileID);
+    disp(['Saved file: ' filename]); % Debugging statement
 end
