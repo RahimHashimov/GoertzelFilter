@@ -1,7 +1,9 @@
 % Parameters
 fs = 4e6; % Sample frequency 4 MHz
 N = 135; % Number of samples for initial plots
-frequencies = [5e3, 149e3, 150e3, 151e3, 200e3]; % Frequencies in Hz
+sine_frequencies = [150e3, 149e3, 151e3, 5e3, 200e3]; % Sine wave frequencies
+square_frequencies = [150e3, 16e3, 10e3, 200e3]; % Square wave frequencies
+triangle_frequencies = [150e3, 149e3, 151e3, 5e3, 200e3]; % Triangle wave frequencies
 phases = [0, 30, 45, 90, 120]; % Phases in degrees
 target_frequency = 150e3; % Target frequency in Hz
 
@@ -14,7 +16,7 @@ results_square = [];
 results_triangle = [];
 
 % Loop through frequencies and phases to calculate magnitude squared values for N=135
-for f = frequencies
+for f = sine_frequencies
     for p = phases
         try
             % Construct the filename to read the sine wave samples for N=135
@@ -27,7 +29,16 @@ for f = frequencies
             else
                 disp(['File not found: ', filename]); % Debugging
             end
+        catch ME
+            disp(['Error processing file: ', filename]); % Debugging
+            disp(ME.message); % Debugging
+        end
+    end
+end
 
+for f = square_frequencies
+    for p = phases
+        try
             % Construct the filename to read the square wave samples for N=135
             filename = sprintf('%ssquare_wave_%dHz_%ddeg_N135.txt', waveform_base_dir, f, p);
             if isfile(filename)
@@ -38,7 +49,16 @@ for f = frequencies
             else
                 disp(['File not found: ', filename]); % Debugging
             end
+        catch ME
+            disp(['Error processing file: ', filename]); % Debugging
+            disp(ME.message); % Debugging
+        end
+    end
+end
 
+for f = triangle_frequencies
+    for p = phases
+        try
             % Construct the filename to read the triangle wave samples for N=135
             filename = sprintf('%striangle_wave_%dHz_%ddeg_N135.txt', waveform_base_dir, f, p);
             if isfile(filename)
@@ -79,7 +99,7 @@ if ~isempty(results_sine)
     end
     title('Magnitude Squared for Sine Waves (N=135)');
     xlabel('Frequencies (kHz)');
-    ylabel('Magnitude Square');
+    ylabel('Magnitude^2');
     xlim([0 200]); % Adjust x-axis limit to maximum frequency in kHz
     ylim([0 1e9]); % Adjust y-axis limit for better visualization
     xticks(xtick_values); % Set x-axis ticks to 10 kHz increments
@@ -101,7 +121,7 @@ if ~isempty(results_square)
     end
     title('Magnitude Squared for Square Waves (N=135)');
     xlabel('Frequencies (kHz)');
-    ylabel('Magnitude Square');
+    ylabel('Magnitude^2');
     xlim([0 200]); % Adjust x-axis limit to maximum frequency in kHz
     ylim([0 1e9]); % Adjust y-axis limit for better visualization
     xticks(xtick_values); % Set x-axis ticks to 10 kHz increments
@@ -123,7 +143,7 @@ if ~isempty(results_triangle)
     end
     title('Magnitude Squared for Triangle Waves (N=135)');
     xlabel('Frequencies (kHz)');
-    ylabel('Magnitude Square');
+    ylabel('Magnitude^2');
     xlim([0 200]); % Adjust x-axis limit to maximum frequency in kHz
     ylim([0 1e9]); % Adjust y-axis limit for better visualization
     xticks(xtick_values); % Set x-axis ticks to 10 kHz increments
@@ -136,7 +156,7 @@ end
 % Additional plot for sine waves with N=400
 N_new = 400; % New number of samples
 results_sine_N400 = [];
-for f = frequencies
+for f = sine_frequencies
     for p = phases
         try
             % Construct the filename to read the sine wave samples for N=400
